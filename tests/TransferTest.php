@@ -12,6 +12,7 @@ class FakeOrder {
     public function load($id) { return $this; }
     public function getId() { return 7; }
     public function getQuoteId() { return 8; }
+    public function getStoreId() { return 1; }
     public function getRemoteIp() { return '8.8.8.8'; }
     public function getPayment() { return $this->payment; }
     public function getIncrementId() { return '100001'; }
@@ -22,6 +23,7 @@ class FakeOrder {
 }
 class Mage {
     public const LOG_ERR = 3;
+    public static function app() { return new class { public function getLocale() { return new class { public function utcToStore($store = null) { return new DateTimeImmutable('2026-12-01', new DateTimeZone('UTC')); } }; } }; }
     public static FakeOrder $order;
     public static $quote;
     public static function getModel($name) { if ($name === 'core/date') return new class { public function date($f, $t = null) { return '2026-12-01'; } }; if ($name === 'sales/quote') return self::$quote; return self::$order; }
