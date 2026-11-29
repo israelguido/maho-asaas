@@ -37,7 +37,7 @@ class Maho_Asaas_Model_Method_Subscription extends Maho_Asaas_Model_Method_Abstr
         $currency = (string) ($order instanceof Mage_Sales_Model_Quote ? $order->getQuoteCurrencyCode() : $order->getOrderCurrencyCode());
         $amount = number_format((float) $order->getGrandTotal(), 2, '.', '');
         $cycle = (string) Mage::getStoreConfig('payment/maho_asaas_subscription/cycle', $order->getStoreId());
-        $date = Mage::getModel('core/date')->date('Y-m-d');
+        $date = Mage::app()->getLocale()->utcToStore()->format('Y-m-d');
         $terms = new Maho_Asaas_Model_Subscription_Terms();
         if ($currency !== 'BRL' || !$terms->accepted(
             (string) $payment->getAdditionalInformation('asaas_subscription_consent'),

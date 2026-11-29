@@ -31,7 +31,7 @@ abstract class Maho_Asaas_Model_Method_Transfer extends Maho_Asaas_Model_Method_
                 if ($charge) {
                     if (($charge['externalReference'] ?? '') !== $reference || ($charge['customer'] ?? '') !== $customerId || ($charge['billingType'] ?? '') !== $this->billingType() || number_format((float) ($charge['value'] ?? 0), 2, '.', '') !== $amount || !in_array($charge['status'] ?? '', ['PENDING', 'RECEIVED', 'CONFIRMED'], true)) throw new RuntimeException('Existing Asaas payment mismatch');
                 } else {
-                    $charge = $api->request('POST', '/payments', ['customer' => $customerId, 'billingType' => $this->billingType(), 'value' => (float) $amount, 'dueDate' => Mage::getModel('core/date')->date('Y-m-d', time() + 86400 * 3), 'externalReference' => $reference]);
+                    $charge = $api->request('POST', '/payments', ['customer' => $customerId, 'billingType' => $this->billingType(), 'value' => (float) $amount, 'dueDate' => Mage::app()->getLocale()->utcToStore($order->getStoreId())->modify('+3 days')->format('Y-m-d'), 'externalReference' => $reference]);
                 }
                 $id = (string) ($charge['id'] ?? '');
                 if (!preg_match('/^pay_[a-zA-Z0-9_]+$/D', $id)) throw new UnexpectedValueException('Invalid Asaas payment ID');

@@ -18,7 +18,7 @@ class Maho_Asaas_Block_Form_Subscription extends Mage_Payment_Block_Form
             'display_amount' => Mage::helper('core')->currency((float) $quote->getGrandTotal(), true, false),
             'cycle' => $cycle,
             'cycle_label' => $labels[$cycle] ?? '',
-            'date' => Mage::getModel('core/date')->date('Y-m-d'),
+            'date' => Mage::app()->getLocale()->utcToStore()->format('Y-m-d'),
         ];
     }
 }
