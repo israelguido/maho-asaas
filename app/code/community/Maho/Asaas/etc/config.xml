@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<config>
+    <modules><Maho_Asaas><version>0.1.0</version></Maho_Asaas></modules>
+    <global>
+        <helpers><maho_asaas><class>Maho_Asaas_Helper</class></maho_asaas></helpers>
+        <models><maho_asaas><class>Maho_Asaas_Model</class></maho_asaas></models>
+        <blocks><maho_asaas><class>Maho_Asaas_Block</class></maho_asaas></blocks>
+        <events><sales_model_service_quote_submit_success><observers>
+            <maho_asaas_payment><class>maho_asaas/observer_payment</class><method>process</method></maho_asaas_payment>
+            <maho_asaas_subscription><class>maho_asaas/subscription_observer</class><method>afterOrder</method></maho_asaas_subscription>
+        </observers></sales_model_service_quote_submit_success></events>
+    </global>
+    <frontend><layout><updates><maho_asaas><file>maho/asaas.xml</file></maho_asaas></updates></layout></frontend>
+    <default><payment>
+        <maho_asaas><environment>sandbox</environment></maho_asaas>
+        <maho_asaas_pix><active>0</active><model>maho_asaas/method_pix</model><title>Pix Asaas</title><payment_action>authorize</payment_action><order_status>pending_payment</order_status></maho_asaas_pix>
+        <maho_asaas_boleto><active>0</active><model>maho_asaas/method_boleto</model><title>Boleto Asaas</title><payment_action>authorize</payment_action><order_status>pending_payment</order_status></maho_asaas_boleto>
+        <maho_asaas_cc><active>0</active><model>maho_asaas/method_cc</model><title>Cartão de crédito Asaas</title><payment_action>authorize</payment_action><order_status>pending_payment</order_status><max_installments>12</max_installments></maho_asaas_cc>
+        <maho_asaas_subscription><active>0</active><model>maho_asaas/method_subscription</model><title>Assinatura por boleto</title><payment_action>authorize</payment_action><order_status>pending_payment</order_status><cycle>MONTHLY</cycle></maho_asaas_subscription>
+    </payment></default>
+</config>

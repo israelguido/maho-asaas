@@ -1,0 +1,6 @@
+<?php $code = $this->getMethodCode(); $terms = $this->getTerms(); ?>
+<ul class="form-list" id="payment_form_<?= $this->escapeHtml($code) ?>" style="display:none">
+    <li><p>Assinatura por boleto: <?= $this->escapeHtml($terms['display_amount']) ?>, <?= $this->escapeHtml(mb_strtolower($terms['cycle_label'])) ?>, com primeiro vencimento em <?= $this->escapeHtml(date('d/m/Y', strtotime($terms['date']))) ?>. O valor total deste pedido será cobrado a cada ciclo até o cancelamento.</p></li>
+    <li><label for="<?= $this->escapeHtml($code) ?>_document" class="required">CPF/CNPJ</label><div class="input-box"><input id="<?= $this->escapeHtml($code) ?>_document" type="text" name="payment[asaas_doc_number]" class="input-text required-entry" inputmode="numeric" autocomplete="off" required></div></li>
+    <li><input type="hidden" name="payment[asaas_subscription_amount]" value="<?= $this->escapeHtml($terms['amount']) ?>"><input type="hidden" name="payment[asaas_subscription_cycle]" value="<?= $this->escapeHtml($terms['cycle']) ?>"><input type="hidden" name="payment[asaas_subscription_date]" value="<?= $this->escapeHtml($terms['date']) ?>"><label><input type="checkbox" name="payment[asaas_subscription_consent]" value="1" class="required-entry" required> Concordo com as cobranças recorrentes descritas acima.</label></li>
+</ul>

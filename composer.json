@@ -1,0 +1,8 @@
+{
+    "name": "israelguido/maho-asaas",
+    "description": "Integração Asaas para Maho Commerce",
+    "type": "maho-module",
+    "license": "OSL-3.0",
+    "authors": [{"name": "Israel Guido"}],
+    "require": {"php": ">=8.3", "ext-curl": "*", "mahocommerce/maho": ">=26.9"}
+}

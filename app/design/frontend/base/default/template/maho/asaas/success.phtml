@@ -1,0 +1,8 @@
+<?php
+$incrementId = Mage::getSingleton('checkout/session')->getLastRealOrderId();
+if (!$incrementId) return;
+$order = Mage::getModel('sales/order')->loadByIncrementId($incrementId);
+if (!$order->getId()) return;
+$payment = $order->getPayment();
+if (!in_array((string) $payment->getMethod(), ['maho_asaas_pix', 'maho_asaas_boleto', 'maho_asaas_subscription', 'maho_asaas_cc'], true)) return;
+echo $this->getLayout()->createBlock('maho_asaas/info')->setInfo($payment)->toHtml();
