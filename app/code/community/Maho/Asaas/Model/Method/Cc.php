@@ -59,7 +59,7 @@ class Maho_Asaas_Model_Method_Cc extends Maho_Asaas_Model_Method_Abstract
                 if (($payer['id'] ?? '') !== $customer || preg_replace('/\D/', '', (string) ($payer['cpfCnpj'] ?? '')) !== $document || !Maho_Asaas_Model_Document::valid($document)) throw new RuntimeException('Asaas customer mismatch');
                 $result = $api->request('GET', '/payments?externalReference=' . rawurlencode($reference) . '&limit=2');
                 if (($result['totalCount'] ?? 0) || count($result['data'] ?? [])) throw new RuntimeException('Existing payment requires review');
-                $payload = ['customer' => $customer, 'billingType' => 'CREDIT_CARD', 'dueDate' => Mage::app()->getLocale()->utcToStore()->format('Y-m-d'), 'externalReference' => $reference, 'creditCardToken' => $token, 'remoteIp' => $ip];
+                $payload = ['customer' => $customer, 'billingType' => 'CREDIT_CARD', 'dueDate' => Mage::app()->getLocale()->utcToStore()->format('Y-m-d'), 'externalReference' => $reference, 'description' => 'Pedido ' . $reference, 'creditCardToken' => $token, 'remoteIp' => $ip];
                 if ($installments > 1) { $payload['installmentCount'] = $installments; $payload['totalValue'] = (float) $order->getGrandTotal(); }
                 else { $payload['value'] = (float) $order->getGrandTotal(); }
                 $charge = $api->request('POST', '/payments', $payload);

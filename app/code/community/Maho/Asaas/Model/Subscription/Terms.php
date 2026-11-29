@@ -14,6 +14,7 @@ class Maho_Asaas_Model_Subscription_Terms
             'cycle' => $cycle,
             'nextDueDate' => $firstDueDate,
             'externalReference' => $reference,
+            'description' => 'Assinatura do pedido ' . $reference,
         ];
     }
 
