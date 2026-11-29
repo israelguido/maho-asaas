@@ -22,7 +22,7 @@ class FakeOrder {
     public function save() { return $this; }
 }
 class Mage {
-    public const LOG_ERR = 3;
+    public const LOG_ERROR = 3;
     public static function app() { return new class { public function getLocale() { return new class { public function utcToStore($store = null) { return new DateTimeImmutable('2026-12-01', new DateTimeZone('UTC')); } }; } }; }
     public static FakeOrder $order;
     public static $quote;

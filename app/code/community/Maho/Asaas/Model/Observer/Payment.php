@@ -7,6 +7,6 @@ class Maho_Asaas_Model_Observer_Payment
         $method = $order->getPayment()->getMethodInstance();
         if (!$method instanceof Maho_Asaas_Model_Method_Transfer && !$method instanceof Maho_Asaas_Model_Method_Cc) return;
         try { $method->createPayment($order); }
-        catch (Throwable $e) { Mage::log('Asaas payment observer failed: ' . get_class($e), Mage::LOG_ERR, 'asaas.log'); }
+        catch (Throwable $e) { Mage::log('Asaas payment observer failed: ' . get_class($e), Mage::LOG_ERROR, 'asaas.log'); }
     }
 }

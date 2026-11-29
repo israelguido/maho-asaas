@@ -77,7 +77,7 @@ class Maho_Asaas_Model_Method_Cc extends Maho_Asaas_Model_Method_Abstract
             } catch (Throwable $e) {
                 $payment->unsAdditionalInformation('asaas_card_token_enc')->unsAdditionalInformation('asaas_card_confirmation_hash')->setAdditionalInformation('asaas_attempt', 'needs_review')->save();
                 $order->addStatusHistoryComment('Asaas: a cobrança precisa de conferência manual antes de outra tentativa.')->save();
-                Mage::log('Asaas card payment needs review: ' . get_class($e), Mage::LOG_ERR, 'asaas.log');
+                Mage::log('Asaas card payment needs review: ' . get_class($e), Mage::LOG_ERROR, 'asaas.log');
             }
         });
     }

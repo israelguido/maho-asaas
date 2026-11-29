@@ -52,7 +52,7 @@ abstract class Maho_Asaas_Model_Method_Transfer extends Maho_Asaas_Model_Method_
             } catch (Throwable $e) {
                 $payment->setAdditionalInformation('asaas_attempt', 'needs_review')->save();
                 $order->addStatusHistoryComment('Asaas: a cobrança precisa de conferência manual antes de outra tentativa.')->save();
-                Mage::log('Asaas payment needs review: ' . get_class($e), Mage::LOG_ERR, 'asaas.log');
+                Mage::log('Asaas payment needs review: ' . get_class($e), Mage::LOG_ERROR, 'asaas.log');
             }
         });
     }
