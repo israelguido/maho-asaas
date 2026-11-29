@@ -8,6 +8,7 @@ class Maho_Asaas_Model_Card_Tokenization
         $number = preg_replace('/\D/', '', (string) ($card['number'] ?? ''));
         $month = (string) ($card['expiryMonth'] ?? '');
         $year = (string) ($card['expiryYear'] ?? '');
+        if (preg_match('/^\d{2}$/D', $year)) $year = '20' . $year;
         $ccv = (string) ($card['ccv'] ?? '');
         $holder = trim((string) ($card['holderName'] ?? ''));
         $reference = (string) ($buyer['reference'] ?? '');
