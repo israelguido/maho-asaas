@@ -52,14 +52,14 @@ $method->createPayment(Mage::$order);
 $method->createPayment(Mage::$order);
 if (Mage::$order->payment->data['asaas_attempt'] !== 'needs_review' || count(array_filter($requests, fn($r) => $r[0] === 'POST')) !== 1) throw new RuntimeException('Ambiguous attempt retried');
 $client = new Maho_Asaas_Model_Api_Client('test', true, function ($method, $url, $headers, $body) {
-    if ($method === 'POST') return [200, '{"id":"pay_123","status":"PENDING"}'];
+    if ($method === 'POST') return [200, '{"id":"pay_123","status":"PENDING","invoiceUrl":"https://sandbox.asaas.com/i/test"}'];
     if (str_ends_with($url, '/pixQrCode')) return [200, '{"payload":"pix-code","encodedImage":"image"}'];
     return [200, '{"totalCount":0,"data":[]}'];
 });
 Mage::$order = new FakeOrder(new FakePayment());
 (new TestTransfer($client))->createPayment(Mage::$order);
 $stored = Mage::$order->payment->data;
-if ($stored['asaas_attempt'] !== 'ready' || $stored['asaas_payment_id'] !== 'pay_123' || $stored['asaas_customer_id'] !== 'cus_123' || $stored['asaas_pix_payload'] !== 'pix-code') throw new RuntimeException('Successful charge not persisted');
+if ($stored['asaas_attempt'] !== 'ready' || $stored['asaas_payment_id'] !== 'pay_123' || $stored['asaas_customer_id'] !== 'cus_123' || $stored['asaas_invoice_url'] !== 'https://sandbox.asaas.com/i/test') throw new RuntimeException('Successful charge not persisted');
 echo "TransferTest: OK\n";
 
 require __DIR__ . '/../app/code/community/Maho/Asaas/Model/Document.php';

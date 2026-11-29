@@ -1,6 +1,7 @@
 <p><?= $this->escapeHtml($this->getMethod()->getTitle()) ?></p>
 <?php $image = $this->qrImage(); $pix = $this->value('asaas_pix_payload'); $line = $this->value('asaas_boleto_line'); $url = $this->boletoUrl(); ?>
 <?php if ($this->getMethod()->getCode() === 'maho_asaas_subscription') { $first = $this->firstSubscriptionBoleto(); $line = $first['line'] ?? ''; $url = $first['url'] ?? ''; } ?>
+<?php if ($this->getMethod()->getCode() === 'maho_asaas_pix' && $this->invoiceUrl()): ?><p><a href="<?= $this->escapeUrl($this->invoiceUrl()) ?>" target="_blank" rel="noopener noreferrer">Abrir pagamento Pix</a></p><?php endif ?>
 <?php if ($image): ?><p><img src="<?= $this->escapeHtml($image) ?>" alt="QR Code Pix" width="220" height="220"></p><?php endif ?>
 <?php if ($pix): ?><p><label>Pix Copia e Cola <textarea readonly rows="3"><?= $this->escapeHtml($pix) ?></textarea></label></p><?php endif ?>
 <?php if ($line): ?><p><label>Linha digitável <input type="text" readonly value="<?= $this->escapeHtml($line) ?>"></label></p><?php endif ?>

@@ -34,6 +34,11 @@ class Maho_Asaas_Block_Info extends Mage_Payment_Block_Info
         $host = strtolower($parts['host'] ?? '');
         return ($host === 'asaas.com' || str_ends_with($host, '.asaas.com')) ? $url : '';
     }
+    public function invoiceUrl(): string
+    {
+        return $this->safeBoletoUrl($this->value('asaas_invoice_url'));
+    }
+
     public function firstSubscriptionBoleto(): array
     {
         $subscription = $this->value('asaas_subscription_id');

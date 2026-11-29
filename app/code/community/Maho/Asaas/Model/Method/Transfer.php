@@ -38,11 +38,11 @@ abstract class Maho_Asaas_Model_Method_Transfer extends Maho_Asaas_Model_Method_
                 $payment->setAdditionalInformation('asaas_payment_id', $id);
                 $payment->setAdditionalInformation('asaas_customer_id', $customerId);
                 $payment->setAdditionalInformation('asaas_status', (string) ($charge['status'] ?? ''));
+                $payment->setAdditionalInformation('asaas_invoice_url', (string) ($charge['invoiceUrl'] ?? ''));
                 $payment->save();
                 if ($this->billingType() === 'PIX') {
-                    $data = $api->request('GET', '/payments/' . $id . '/pixQrCode');
-                    $payment->setAdditionalInformation('asaas_pix_payload', (string) ($data['payload'] ?? ''));
-                    $payment->setAdditionalInformation('asaas_pix_image', (string) ($data['encodedImage'] ?? ''));
+                    // O Pix pode ser pago pela fatura mesmo enquanto o QR é preparado.
+                    if (empty($charge['invoiceUrl'])) throw new RuntimeException('Missing payment link');
                 } else {
                     $data = $api->request('GET', '/payments/' . $id . '/identificationField');
                     $payment->setAdditionalInformation('asaas_boleto_line', (string) ($data['identificationField'] ?? ''));
