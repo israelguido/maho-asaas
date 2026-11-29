@@ -6,7 +6,7 @@ $max = max(1, min(12, (int) Mage::getStoreConfig('payment/maho_asaas_cc/max_inst
     <li><p>Informe seus dados e confirme o cartão antes de finalizar o pedido.</p></li>
     <li data-asaas-error role="alert" hidden>Não foi possível confirmar o cartão. Confira os dados e o endereço de cobrança.</li>
     <li data-asaas-confirmed role="status" hidden>Cartão confirmado. Para trocar o cartão, recarregue a página e informe os novos dados.</li>
-    <li><fieldset data-asaas-fields>
+    <li><div data-asaas-fields>
         <label for="asaas-holder">Nome no cartão</label><input id="asaas-holder" type="text" data-asaas-field="holderName" autocomplete="cc-name" class="input-text">
         <label for="asaas-number">Número do cartão</label><input id="asaas-number" type="text" data-asaas-field="number" autocomplete="cc-number" inputmode="numeric" class="input-text">
         <label for="asaas-month">Mês de validade</label><input id="asaas-month" type="text" data-asaas-field="expiryMonth" autocomplete="cc-exp-month" inputmode="numeric" maxlength="2" placeholder="MM" class="input-text">
@@ -15,6 +15,6 @@ $max = max(1, min(12, (int) Mage::getStoreConfig('payment/maho_asaas_cc/max_inst
         <label for="asaas-document">CPF/CNPJ do titular</label><input id="asaas-document" type="text" data-asaas-field="document" inputmode="numeric" maxlength="18" class="input-text">
         <label for="asaas-installments">Parcelas</label><select id="asaas-installments" data-asaas-field="installments"><?php for ($i = 1; $i <= $max; $i++): ?><option value="<?= $i ?>"><?= $i ?>x</option><?php endfor ?></select>
         <button type="button" class="button" data-asaas-tokenize>Confirmar cartão</button>
-    </fieldset></li>
+    </div></li>
     <li><input type="hidden" name="payment[asaas_card_confirmation]" value="" data-asaas-confirmation></li>
 </ul>
